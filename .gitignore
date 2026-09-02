@@ -1,0 +1,17 @@
+# Raw data (stored on OneDrive, not in git)
+Data_Proposal_1/
+Data_Proposal_2/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+venv/
+.venv/
+env/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
