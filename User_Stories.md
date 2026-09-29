@@ -5,6 +5,7 @@
 **Team members:** Abhishek Chandra, Taha Momayiz, Muslim Khzir
 **Advisor:** Prissha Chawla (Applied Autonomy Lab, UC Digital Futures)
 **Assignment:** #4 Part 1, User Stories and Use Cases (Week 4)
+**Repository:** https://github.com/Capstone-UAV/ML-diagnostics (file `User_Stories.md` at the repository root, commit tagged `week04`)
 
 The system under discussion is the **AeroSense pre-flight diagnostic station**: a quadcopter clamped to a test stand, microphone and vibration sensors read by an ESP32, and an inference host running a healthy-only 1D CNN autoencoder that returns "Safe to Fly" or "Fault Detected" after a short stand test.
 
