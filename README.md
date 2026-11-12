@@ -43,3 +43,8 @@ Primary advisor: Prissha Chawla (PhD Candidate, CS). Secondary advisors: Dr. Man
 | `bios/` | Professional biographies |
 
 Raw recordings are kept on the lab OneDrive and the encrypted lab laptop, not in git.
+
+## 5. Ethics, Licensing, and Responsible Use
+
+- [Ethics_Statement.md](Ethics_Statement.md): privacy table for every data item, security self-audit and git history search, license table, attribution list, and AI-use disclosure (Week 11)
+- [NOTICE](NOTICE): third-party libraries, datasets, adapted methods, and assets with their licenses

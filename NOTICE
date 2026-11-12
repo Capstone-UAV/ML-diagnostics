@@ -1,0 +1,63 @@
+AeroSense: Acoustic-Based UAV Health Monitoring
+Copyright (c) 2026 Abhishek Chandra, Taha Momayiz, Muslim Khzir,
+Applied Autonomy Lab, University of Cincinnati.
+
+Project license: pending team and lab confirmation (proposed MIT for code,
+CC-BY-4.0 for documentation). See Ethics_Statement.md, Section 3.
+
+This project uses the following third-party software, data, and methods.
+
+LIBRARIES
+  Python 3.13 ............ PSF-2.0 ............... https://www.python.org
+  NumPy .................. BSD-3-Clause .......... https://github.com/numpy/numpy
+  SciPy .................. BSD-3-Clause .......... https://github.com/scipy/scipy
+  pandas ................. BSD-3-Clause .......... https://github.com/pandas-dev/pandas
+  scikit-learn ........... BSD-3-Clause .......... https://github.com/scikit-learn/scikit-learn
+  joblib ................. BSD-3-Clause .......... https://github.com/joblib/joblib
+  PyTorch ................ BSD-3-Clause .......... https://github.com/pytorch/pytorch
+  matplotlib ............. Matplotlib License .... https://github.com/matplotlib/matplotlib
+  contourpy, cycler, kiwisolver ... BSD-3-Clause
+  fonttools, pyparsing, six ....... MIT
+  pillow ................. MIT-CMU ............... https://github.com/python-pillow/Pillow
+  packaging .............. Apache-2.0 OR BSD-2-Clause
+  python-dateutil ........ Apache-2.0 AND BSD-3-Clause
+  pyserial ............... BSD-3-Clause .......... https://github.com/pyserial/pyserial
+  pymavlink .............. LGPL-3.0-or-later ..... https://github.com/ArduPilot/pymavlink
+                           (used unmodified; generated MAVLink code is MIT)
+  openpyxl ............... MIT ................... https://foss.heptapod.net/openpyxl/openpyxl
+  pydantic ............... MIT ................... https://github.com/pydantic/pydantic
+  librosa ................ ISC ................... https://github.com/librosa/librosa
+  python-soundfile ....... BSD-3-Clause .......... https://github.com/bastibe/python-soundfile
+  TensorFlow (legacy) .... Apache-2.0 ............ https://github.com/tensorflow/tensorflow
+  seaborn (legacy) ....... BSD-3-Clause .......... https://github.com/mwaskom/seaborn
+  pytest ................. MIT ................... https://github.com/pytest-dev/pytest
+  SQLite ................. blessing (public domain)
+  Arduino-ESP32 core ..... LGPL-2.1-or-later ..... https://github.com/espressif/arduino-esp32
+                           (linked into firmware; firmware binaries are not distributed)
+  PX4 Autopilot 1.13.3 ... BSD-3-Clause .......... https://github.com/PX4/PX4-Autopilot
+                           (runs unmodified on the flight controller)
+
+METHODS AND ADAPTED CODE
+  Model architecture, 95th percentile threshold, and round-based split follow:
+  - P. Chawla, C. S. Kulkarni, M. Arias Chao, "Ensuring UAS Airworthiness:
+    Deep Learning-Based Acoustic Health Monitoring of Motor Health," ATRDS 2025.
+  - P. Chawla, S. Urankar, M. Kumar, L. Busse, M. Arias Chao, C. Kulkarni,
+    "Acoustic UAS Powertrain Monitoring: An Empirical Semi-Supervised Anomaly
+    Detection for UAS Powertrains."
+  Final_Autoencoder_Arizona.py and Final_LR_Arizona.py: earlier Applied
+  Autonomy Lab scripts, reused as the starting point for the model trainer.
+  plan_runner.py recording save: adapted from drone_viewer.Viewer.write_recording
+  (same repository).
+
+DATASETS
+  Brushless DC Motor sound dataset for PdM, v1. R. S. Prieto Estacio,
+  D. A. Bravo Montenegro, C. F. Rengifo Rodas. Mendeley Data,
+  DOI 10.17632/j4yr5fmhv4.1. CC BY 4.0. Described in Data in Brief (2023),
+  DOI 10.1016/j.dib.2023.109569.
+  Applied Autonomy Lab propeller and motor rounds: lab internal, not
+  redistributed.
+  AeroSense recordings (2026): team and lab data, not released.
+
+ASSETS
+  Diagrams and figures: made by the team (draw.io, matplotlib).
+  No bundled icons or fonts.
