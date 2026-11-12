@@ -1,8 +1,9 @@
 # Ethics and Responsible-Use Statement
 
 **Project:** AeroSense: Acoustic-Based UAV Health Monitoring and Flight System Integration
-**Team:** Abhishek Chandra (CS), Taha Momayiz (CpE), Muslim Khzir (CS)
-**Advisors:** Prissha Chawla (primary), Dr. Manish Kumar (lab director)
+
+**Team:** Abhishek Chandra (CS), Taha Momayiz (CpE), Muslim Khzir (CS). **Advisors:** Prissha Chawla (primary), Dr. Manish Kumar (lab director)
+
 **Version:** 1.0 draft, 2026-11-12. Documentation lead: Abhishek Chandra. Section checks: Privacy and Security by Taha Momayiz (G1, C1, C8) and Muslim Khzir (C2, C3, G5); Licensing and Attribution by all three; AI use by each member for their own rows.
 
 Cross-references: interface IDs (I1 to I16), catalog tables, and the stack refer to the Week 9 Technical Specification v1.0 (Part 3, "Interfaces and Data Formats", and Part 4, "Technology Stack"). Constraint IDs (CON-01 to CON-07) and NFR IDs refer to the Week 9 Requirements Document v1.0. Positions are checked against the Week 3 Constraints Essay in the last part of this document.
