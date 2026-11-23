@@ -30,6 +30,7 @@ Primary advisor: Prissha Chawla (PhD Candidate, CS). Secondary advisors: Dr. Man
 - [Tasklist.md](Tasklist.md): numbered task list with owners
 - [Planning/](Planning/): milestones, timeline, effort matrix, work breakdown, risk register (Week 8 plan)
 - [TP1A_analysis/](TP1A_analysis/): sensor position selection analysis (Test Plan 1A)
+- [Presentation/](Presentation/): Fall Design Presentation deck (draft and final, PPTX and PDF), advisor feedback log, run sheet, phone speaker notes
 
 ## 4. Repository Layout
 
@@ -38,6 +39,7 @@ Primary advisor: Prissha Chawla (PhD Candidate, CS). Secondary advisors: Dr. Man
 | repository root | Project documents above; legacy replication scripts (`*_Paper_Replication.py`, `Final_*_Arizona.py`, `audio_features.py`, `round_data_loader.py`) |
 | `Design_Diagrams/` | D0 to D2 documents, draw.io sources, PNG exports, PDFs |
 | `Planning/` | Plan sources and figures |
+| `Presentation/` | Fall Design Presentation deck, `Advisor_Feedback.md`, `Run_Sheet.md` |
 | `TP1A_analysis/` | TP1A scripts and figures |
 | `Test_Plan_Round_3/`, `scripts/` | Earlier test plan workbook and its generator |
 | `bios/` | Professional biographies |
