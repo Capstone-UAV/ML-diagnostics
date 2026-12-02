@@ -1,0 +1,25 @@
+E1 pooled AUC vs number of healthy pairings in training
+     mean    min    max  count
+n                            
+2  0.524  0.308  0.990     15
+3  0.481  0.241  0.753     20
+4  0.626  0.293  0.886     15
+5  0.896  0.667  1.000      6
+6  0.903  0.903  0.903      1
+
+E2 arms 1 to 3 only
+                          0                 1
+variant              plain  per-arm baseline
+auc_pooled        0.871324          0.821487
+det_S3-L1@10%FA        0.5               1.0
+det_S3-L2@10%FA        0.5              0.25
+det_S3-L3@10%FA        1.0               1.0
+median_S1-L1     12.570387          9.648803
+median_S2-L1     10.622453         10.960413
+median_S3-L1     19.301202          44.55754
+median_S1-L2      7.911381          9.982155
+median_S2-L2      6.081514         10.356549
+median_S3-L2      18.39225          9.780585
+median_S1-L3     13.723879          9.561646
+median_S2-L3     20.362785         10.251231
+median_S3-L3      27.75343         19.528148

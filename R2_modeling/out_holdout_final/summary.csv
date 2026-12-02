@@ -1,0 +1,5 @@
+version,cutoff,test,faults_caught,prop_missed,motor_missed,false_alarms
+"baseline: 10 s, no overlap, no vote",18.71,main: S2-L4 + S3,24/32,8/16,0/16,0/17
+"baseline: 10 s, no overlap, no vote",18.71,S1-L4 alone,,,,6/17
+"agreed: 20 s, 50% overlap, majority vote",21.72,main: S2-L4 + S3,24/28,4/14,0/14,0/16
+"agreed: 20 s, 50% overlap, majority vote",21.72,S1-L4 alone,,,,7/16

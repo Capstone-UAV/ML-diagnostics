@@ -1,0 +1,17 @@
+task,type,sensor,mean_rank
+3class,mic,M2,1.67
+3class,mic,M4,1.67
+3class,mic,M1,2.67
+3class,mic,M3,4.00
+3class,vib,V3,1.00
+3class,vib,V1,2.67
+3class,vib,V4,3.00
+3class,vib,V2,3.33
+binary,mic,M2,1.50
+binary,mic,M4,1.50
+binary,mic,M1,3.25
+binary,mic,M3,3.75
+binary,vib,V3,1.00
+binary,vib,V1,2.75
+binary,vib,V4,3.00
+binary,vib,V2,3.25

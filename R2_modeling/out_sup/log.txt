@@ -1,0 +1,128 @@
+LR L=10 per fold
+        auc_main  auc_healthy_control  fault_recall  false_alarm_S2L4  false_alarm_S1L4
+held                                                                                  
+S3-L1     1.000                0.123         0.600               0.0               0.0
+S3-L2     0.599                0.406         0.025               0.0               0.0
+S3-L3     0.999                0.361         0.000               0.0               0.0
+S3-L4     1.000                0.285         1.000               0.0               0.0
+mean      0.899                0.294         0.406               0.0               0.0
+top LR coefficients
+ C1_ax_ord_6            0.100
+C1_ax_floor_rel        0.097
+C1_ax_flatness         0.096
+C1_ax_band_500_750     0.094
+C2_az_rolloff85       -0.092
+C1_az_ord_2            0.091
+C1_ax_entropy          0.090
+C1_az_band_750_1000   -0.089
+C2_az_ord_5           -0.085
+C2_az_kurt            -0.083
+C1_ax_ord_0.5          0.080
+C2_ax_ord_4           -0.080
+C1_az_bandwidth       -0.079
+C2_ay_ord_4           -0.078
+C2_ax_flatness         0.076
+                          auc_main  auc_healthy_control  fault_recall  false_alarm_S2L4  false_alarm_S1L4
+featset               L                                                                                  
+accel only            5      0.994                0.265         0.541             0.001             0.000
+                      8      0.990                0.256         0.532             0.000             0.000
+                      10     0.988                0.271         0.538             0.000             0.000
+                      15     0.980                0.246         0.550             0.000             0.000
+                      20     0.983                0.232         0.562             0.000             0.000
+                      30     0.995                0.210         0.625             0.000             0.010
+both (default)        5      0.929                0.290         0.438             0.000             0.000
+                      8      0.885                0.283         0.459             0.000             0.000
+                      10     0.899                0.294         0.406             0.000             0.000
+                      15     0.877                0.260         0.450             0.000             0.000
+                      20     0.895                0.255         0.425             0.000             0.000
+                      30     0.910                0.248         0.400             0.000             0.020
+both + gain-dependent 5      0.951                0.348         0.350             0.000             0.000
+                      8      0.915                0.336         0.345             0.000             0.000
+                      10     0.927                0.353         0.300             0.000             0.003
+                      15     0.926                0.314         0.340             0.000             0.000
+                      20     0.928                0.321         0.288             0.000             0.000
+                      30     0.930                0.316         0.250             0.000             0.020
+both + shaft rate     5      0.957                0.182         0.459             0.000             0.000
+                      8      0.921                0.188         0.468             0.000             0.000
+                      10     0.930                0.191         0.425             0.000             0.000
+                      15     0.921                0.181         0.470             0.000             0.000
+                      20     0.931                0.168         0.438             0.000             0.000
+                      30     0.930                0.168         0.450             0.000             0.010
+mic only              5      0.391                0.994         0.012             0.003             0.514
+                      8      0.320                0.994         0.000             0.011             0.505
+                      10     0.298                0.997         0.006             0.006             0.524
+                      15     0.272                0.972         0.030             0.023             0.509
+                      20     0.253                0.973         0.025             0.019             0.512
+                      30     0.250                0.956         0.175             0.010             0.550
+
+SVM rbf both (default)
+                  held_correct_type  held_called_fault  healthy_S2L4_correct
+held  held_true                                                            
+S3-L1 PF                       0.0                0.0                   1.0
+S3-L2 PF                       0.0                0.0                   1.0
+S3-L3 MF                       0.0                0.0                   1.0
+S3-L4 MF                       0.0                0.0                   1.0
+confusion (rows true H/PF/MF, cols pred), seed 0, summed over folds:
+ [[68  0  0]
+ [16  0  0]
+ [16  0  0]]
+
+SVM rbf mic only
+                  held_correct_type  held_called_fault  healthy_S2L4_correct
+held  held_true                                                            
+S3-L1 PF                       0.0                0.0                   1.0
+S3-L2 PF                       0.0                0.0                   1.0
+S3-L3 MF                       0.0                0.0                   1.0
+S3-L4 MF                       0.0                0.0                   1.0
+confusion (rows true H/PF/MF, cols pred), seed 0, summed over folds:
+ [[68  0  0]
+ [16  0  0]
+ [16  0  0]]
+
+SVM rbf accel only
+                  held_correct_type  held_called_fault  healthy_S2L4_correct
+held  held_true                                                            
+S3-L1 PF                       0.0                0.0                   1.0
+S3-L2 PF                       0.0                0.0                   1.0
+S3-L3 MF                       0.0                0.0                   1.0
+S3-L4 MF                       0.0                0.0                   1.0
+confusion (rows true H/PF/MF, cols pred), seed 0, summed over folds:
+ [[68  0  0]
+ [16  0  0]
+ [16  0  0]]
+
+SVM linear both (default)
+                  held_correct_type  held_called_fault  healthy_S2L4_correct
+held  held_true                                                            
+S3-L1 PF                       0.0                0.0                   1.0
+S3-L2 PF                       0.0                0.0                   1.0
+S3-L3 MF                       0.4                0.4                   1.0
+S3-L4 MF                       0.0                0.0                   1.0
+confusion (rows true H/PF/MF, cols pred), seed 0, summed over folds:
+ [[68  0  0]
+ [16  0  0]
+ [10  0  6]]
+
+SVM linear mic only
+                  held_correct_type  held_called_fault  healthy_S2L4_correct
+held  held_true                                                            
+S3-L1 PF                       0.0                0.0                  0.71
+S3-L2 PF                       0.0                0.0                  1.00
+S3-L3 MF                       0.0                0.4                  0.53
+S3-L4 MF                       0.0                0.2                  1.00
+confusion (rows true H/PF/MF, cols pred), seed 0, summed over folds:
+ [[38  0 30]
+ [16  0  0]
+ [ 9  7  0]]
+
+SVM linear accel only
+                  held_correct_type  held_called_fault  healthy_S2L4_correct
+held  held_true                                                            
+S3-L1 PF                      0.65               0.65                   1.0
+S3-L2 PF                      0.02               0.02                   1.0
+S3-L3 MF                      0.90               0.90                   1.0
+S3-L4 MF                      0.00               0.02                   1.0
+confusion (rows true H/PF/MF, cols pred), seed 0, summed over folds:
+ [[68  0  0]
+ [10  6  0]
+ [ 8  0  8]]

@@ -5,7 +5,7 @@
 **Advisor:** Prissha Chawla (Applied Autonomy Lab, UC Digital Futures)\
 **Assignment:** Requirements Document and Technical Specification Document (Assignment 9), Fall 2026\
 **Repository:** https://github.com/Capstone-UAV/ML-diagnostics, file `Requirements_Document.md` (repository root, beside `User_Stories.md` and `Design_Diagrams/`)\
-**Companion document:** `Technical_Specification.md` v1.0, which traces to this document v1.0
+**Companion documents:** `Technical_Specification.md` v1.1 and `Test_Plan.md` v1.0, which trace to this document v1.1. The maintained traceability matrix is in `README.md` Section 3
 
 ## 1. Version and Change Log
 
@@ -14,6 +14,7 @@
 | 0.1 | 2026-10-29 | Consolidated requirements from `User_Stories.md` (Week 4), the Constraints essay (Week 3), D0 timing budgets, and the D2 traceability table (Part 4) into one document | Abhishek Chandra |
 | 0.2 | 2026-10-29 | Applied the changes from the advisor review of 2026-10-21: final sensor positions V3 and M4 on all four locations; TP1A recording issue (ADC saturation) fixed by a microphone gain change and raised microphone mounts; TP1B dropped and recording one location at a time (closes D-09 and K-2); per-run clipping check kept at 1 % | Abhishek Chandra |
 | 1.0 | 2026-10-30 | Renumbered D2 FR-01 to FR-17 as REQ-01 to REQ-17 (same numbers). Withdrew NFR-03, NFR-04, and NFR-05 because they are constraints, not system qualities; they continue as CON-01, CON-05, and CON-06. Added NFR-11 (usability) and NFR-12 (reliability). Re-prioritized MoSCoW: D2 had 23 of 27 items as Must; now 12 of 26 active items. AC-01.1's 60 s verdict limit is superseded by REQ-02 (at most 180 s), following D0 decision D-08 | Abhishek Chandra |
+| 1.1 | 2026-12-01 | Final Design Report reconciliation with the as-built Fall 2026 prototype. Requirement IDs, wording, and priorities unchanged. Updated the system description and glossary: three conditions C1 25 %, C2 35 %, C3 55 % replace C1 to C5; MAX4466 microphones and ADXL335 accelerometers on two ESP32 boards; the healthy-only model is a Mahalanobis distance detector (the 1D CNN autoencoder was dropped after the R2 model comparison); the threshold is the 90th percentile of out-of-group healthy scores (21.72) instead of E95. The median of three window scores is the same rule as the 2-of-3 vote of REQ-01. CON-02 wording no longer says MEMS. K-6 and CON-04: recording only while motors spin is the proposed design element, pending advisor acceptance. Test cases written in `Test_Plan.md` | Abhishek Chandra |
 
 **ID rules.** REQ-## (functional), NFR-## (non-functional), and CON-## (constraint) IDs are stable and never reused. A dropped item stays in its table marked Withdrawn and is logged here. Test case IDs follow the same numbers: REQ-nn is verified by TC-0nn, NFR-nn by TC-1nn, and CON-0n by TC-20n, written in the Week 10 system test plan.
 
@@ -21,7 +22,7 @@
 
 **Purpose.** This document states what the AeroSense pre-flight diagnostic station must do and for whom, in a form a teammate can test as pass or fail. It is the requirement baseline for the Technical Specification, the Week 10 test plan, and the Final Design Report (Assignment #10).
 
-**System.** A quadcopter is clamped in a netted test rig. A lab laptop commands the flight controller to spin the motors through five operating conditions. An ESP32 records one microphone (position M4) and one vibration sensor (position V3) at each motor location L1 to L4. A healthy-only 1D CNN autoencoder scores each location, and the station reports SAFE TO FLY, FAULT DETECTED at a named location, or TEST INCOMPLETE with a reason. The same station records labeled runs for retraining the model.
+**System.** A quadcopter is clamped in a netted test rig. A lab laptop commands the flight controller to spin the motors through three throttle conditions (C1 25 %, C2 35 %, C3 55 %). Two ESP32 boards record one microphone (position M4, 5000 Hz) and one three-axis accelerometer (position V3, 2000 Hz per axis) at each motor location L1 to L4. A healthy-only Mahalanobis distance detector scores each location, and the station reports SAFE TO FLY, FAULT DETECTED at a named location, or TEST INCOMPLETE with a reason. The same station records labeled runs for retraining the model.
 
 **In scope (this release, Fall 2026 to Spring 2027):** the ground pre-flight test (UC-01), labeled dataset recording (UC-02), model training and promotion, verdict delivery to the flight controller, and the operator console.
 
@@ -47,14 +48,13 @@
 | Airframe | One registered quadcopter, identified by an airframe ID such as AS-QX-01 |
 | Location (L1 to L4) | One of the four motor positions on the airframe; each has one motor, one propeller, one microphone, and one vibration sensor |
 | Sensor position (M1 to M4, V1 to V4) | Candidate microphone and vibration mounting points studied in TP1A; M4 and V3 were selected and are replicated at every location |
-| Condition (C1 to C5) | One scripted throttle step of the test sequence, 30 s each (C1 35 %, C2 55 %, C3 75 % held; C4 ramp 25 % to 85 %; C5 55 % on all motors) |
+| Condition (C1 to C3) | One held throttle step of the test sequence: C1 25 %, C2 35 %, C3 55 % (about 7,900 RPM). v1.0 listed five conditions; C4 (ramp) and C5 (all motors) were dropped after TP1A |
 | Run | One execution of the test sequence, in PREFLIGHT mode (a pre-flight test) or DATASET mode (a labeled recording) |
 | Recording | The microphone and vibration files of one location in one condition of one run |
-| Joint entry | One record covering one location in one round across all five conditions, carrying one healthy or faulty label (team decision of 2026-09-30) |
-| Window | One of three fixed time slices of each condition used for scoring; the 2-of-3 vote counts windows over threshold |
-| Reconstruction error (E) | How poorly the autoencoder reproduces a window; higher means less like healthy hardware |
-| E95 | The 95th percentile of out-of-fold healthy errors, used as the threshold |
-| Score (S) | S = E / E95 for a window; S > 1 means over threshold |
+| Joint entry | One record covering one location in one round across all three conditions, carrying one healthy or faulty label (team decision of 2026-09-30) |
+| Window | One of three 10 s slices (0 to 10, 5 to 15, 10 to 20 s) of the 20 s clip scored per condition; the location is flagged when the median window score is over the cutoff, which is the same as 2 of 3 windows over |
+| Anomaly score | Squared Mahalanobis distance of a window's 270 features (after standardizing and 20 PCA components) from the healthy training data; higher means less like healthy hardware |
+| Cutoff | The 90th percentile of out-of-group healthy scores (each healthy group left out in turn), 21.72 for model `aerosense_r2_v1`. v1.0 called this E95 and used S = E / E95; S > 1 is the same as score > cutoff |
 | Split | The dataset role of a recording: Train, Val, or Test |
 | HTrain, HTest, MTest, PTest | Healthy training, healthy test, motor-fault test, and propeller-fault test file sets |
 | Train hardware, test-only hardware | Motors MH1 to MH3 and propellers PH1 to PH3 may train the model; MH4, PH4, MF1, MF2, PF1, and PF2 never may |
@@ -143,14 +143,14 @@ The Must set is a station that gives a correct, worded verdict per location and 
 | ID | Constraint | Category | Source sentence (summary) |
 |---|---|---|---|
 | CON-01 | Zero capital cost: only preexisting lab fixtures and an open-source software stack (Python, NumPy, SciPy, PyTorch) | Economic | "keep capital expenditure at zero" |
-| CON-02 | Off-the-shelf MEMS microphones and existing 3D-printed vibration-damping brackets; no calibrated sound-level meters or acoustic chambers | Economic, manufacturability | Test stand built from existing parts |
+| CON-02 | Off-the-shelf microphones (as built: MAX4466 electret modules; v1.0 said MEMS) and existing 3D-printed vibration-damping brackets; no calibrated sound-level meters or acoustic chambers | Economic, manufacturability | Test stand built from existing parts |
 | CON-03 | No wireless socket or cloud endpoint; the diagnostic pipeline runs on an isolated wired serial link (MAVLink over a wired connection) | Security | Avoid telemetry spoofing and malware injection |
 | CON-04 | Raw acoustic logs stored on encrypted local media, with ambient speech scrubbed | Security, privacy | Protect indoor laboratory privacy |
 | CON-05 | Motor testing only inside the indoor netted test cells at Rhodes Hall and UC Digital Futures | Environmental | Contain noise and hazards |
 | CON-06 | A pre-flight spin of 10 to 30 s drawing at most 5 % of the LiPo battery | Environmental, energy | Preserve battery for the flight |
 | CON-07 | A static pre-flight ground check, not continuous in-flight monitoring | Scope trade-off | Balance security against weight and energy |
 
-CON-06 currently conflicts with REQ-02's 150 s of recording (D0 D-08). Battery draw is logged on every run of the main recording, and the requirement or the constraint will be revised with the advisor (K-5).
+CON-06 currently conflicts with REQ-02 and with the live procedure of 2026-11-30 (holds of 60, 60, and 90 s, 210 s per arm; D0 D-08). Battery draw is logged on every run of the main recording, and the requirement or the constraint will be revised with the advisor (K-5).
 
 ## 9. Assumptions and Open Questions
 
@@ -162,7 +162,7 @@ CON-06 currently conflicts with REQ-02's 150 s of recording (D0 D-08). Battery d
 | K-3 | Can a custom PX4 module read the `ASN_*` verdict parameters for the arming check? If not, REQ-08 is partially met by a laptop-side tag-out | Muslim Khzir | 2026-11-13 |
 | K-4 | Does PX4 1.13 accept `MAV_CMD_DO_MOTOR_TEST` with a 1.5 s timeout resent every 0.5 s? | Muslim Khzir | 2026-11-13 |
 | K-5 | Does the 150 s sequence exceed 5 % of the battery (CON-06)? Shorten the sequence (for example drop the C4 ramp, which TP1A found out of distribution) or revise the constraint | Abhishek Chandra | 2026-11-25 |
-| K-6 | Is a speech scrubber required, or is recording only while motors spin an acceptable mitigation (CON-04)? | Abhishek Chandra (advisor decision) | 2026-11-25 |
+| K-6 | Is a speech scrubber required, or is recording only while motors spin an acceptable mitigation (CON-04)? v1.1 proposes the second as the design element (capture gating in C3 and C4, TC-204) | Abhishek Chandra (advisor decision) | 2027-01-20 (moved from 2026-11-25, not yet decided) |
 | K-7 | Is ESC RPM telemetry available on our airframe? | Muslim Khzir | 2026-11-13 |
 | K-8 | Is E95 stable when it rests on about 90 out-of-fold healthy windows? | Abhishek Chandra | 2026-12-04 |
 | K-10 | Can one ESP32 carry all eight channels with frame loss at most 1 % over native USB? | Taha Momayiz | 2027-01-22 |

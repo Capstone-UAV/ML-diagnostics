@@ -1,0 +1,7 @@
+TP,FN,FP,TN,recall,precision,false_alarm,f1,version,threshold,S1L4_false_alarm
+29,3,21,98,0.906,0.580,0.176,0.707,A: catch faults (prefer FP) | threshold = OOG 80th pct,14.752,0.529
+24,8,11,108,0.750,0.686,0.092,0.716,Reference | threshold = OOG 90th pct,18.713,0.353
+4,28,6,113,0.125,0.400,0.050,0.190,B: avoid false alarms (prefer FN) | threshold = OOG 95th pct,34.807,0.118
+0,32,3,116,0.000,0.000,0.025,,B2: stricter | threshold = OOG 98th pct,41.724,0.118
+29,3,17,102,0.906,0.630,0.143,0.744,"A*: cost-optimal, missed fault = 3 x false alarm | (tuned on eval labels, optimistic)",15.081,0.529
+0,32,0,119,0.000,,0.000,,"B*: cost-optimal, false alarm = 3 x missed fault | (tuned on eval labels, optimistic)",70.122,0.000

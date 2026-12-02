@@ -1,0 +1,21 @@
+version,fault_type,group,hardware,tested,missed,missed_pct
+single_80th,motor (bearing),S3-L3,MF1+PH3,48,39,0.812
+single_80th,motor (bearing),S3-L4,MF2+PH4,48,44,0.917
+single_80th,prop,S3-L1,MH3+PF1,48,46,0.958
+single_80th,prop,S3-L2,MH1+PF2,48,48,1.000
+single_90th,motor (bearing),S3-L3,MF1+PH3,48,47,0.979
+single_90th,motor (bearing),S3-L4,MF2+PH4,48,48,1.000
+single_90th,prop,S3-L1,MH3+PF1,48,48,1.000
+single_90th,prop,S3-L2,MH1+PF2,48,48,1.000
+single_95th,motor (bearing),S3-L3,MF1+PH3,48,48,1.000
+single_95th,motor (bearing),S3-L4,MF2+PH4,48,48,1.000
+single_95th,prop,S3-L1,MH3+PF1,48,48,1.000
+single_95th,prop,S3-L2,MH1+PF2,48,48,1.000
+vote_A_any_90th,motor (bearing),S3-L3,MF1+PH3,24,23,0.958
+vote_A_any_90th,motor (bearing),S3-L4,MF2+PH4,24,24,1.000
+vote_A_any_90th,prop,S3-L1,MH3+PF1,24,24,1.000
+vote_A_any_90th,prop,S3-L2,MH1+PF2,24,24,1.000
+vote_B_majority_95th,motor (bearing),S3-L3,MF1+PH3,24,24,1.000
+vote_B_majority_95th,motor (bearing),S3-L4,MF2+PH4,24,24,1.000
+vote_B_majority_95th,prop,S3-L1,MH3+PF1,24,24,1.000
+vote_B_majority_95th,prop,S3-L2,MH1+PF2,24,24,1.000

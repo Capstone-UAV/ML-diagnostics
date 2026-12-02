@@ -1,0 +1,17 @@
+group,hardware,fault_type,object,start_s,missed_folds_A_catch_faults,median_margin_A_catch_faults,missed_folds_B_avoid_false_alarms,median_margin_B_avoid_false_alarms
+S3-L1,MH3+PF1,prop,S3-L1_L20_o0_000,0.00,7,-11.25,7,-25.02
+S3-L1,MH3+PF1,prop,S3-L1_L20_o0_001,20.00,5,-8.83,7,-19.26
+S3-L1,MH3+PF1,prop,S3-L1_L20_o0_002,40.00,2,4.92,7,-13.76
+S3-L1,MH3+PF1,prop,S3-L1_L20_o0_003,60.00,2,5.32,5,-4.53
+S3-L2,MH1+PF2,prop,S3-L2_L20_o0_000,0.00,3,2.34,6,-10.14
+S3-L2,MH1+PF2,prop,S3-L2_L20_o0_001,20.00,6,-9.57,7,-26.82
+S3-L2,MH1+PF2,prop,S3-L2_L20_o0_002,40.00,5,-6.62,7,-19.01
+S3-L2,MH1+PF2,prop,S3-L2_L20_o0_003,60.00,5,-4.61,7,-16.88
+S3-L3,MF1+PH3,bearing (motor),S3-L3_L20_o0_000,0.00,2,5.39,6,-17.16
+S3-L3,MF1+PH3,bearing (motor),S3-L3_L20_o0_001,20.00,4,-0.55,6,-16.74
+S3-L3,MF1+PH3,bearing (motor),S3-L3_L20_o0_002,40.00,4,-0.42,6,-17.41
+S3-L3,MF1+PH3,bearing (motor),S3-L3_L20_o0_003,60.00,4,-2.16,6,-18.83
+S3-L4,MF2+PH4,bearing (motor),S3-L4_L20_o0_000,0.00,4,-5.55,7,-18.46
+S3-L4,MF2+PH4,bearing (motor),S3-L4_L20_o0_001,20.00,4,-6.06,7,-17.39
+S3-L4,MF2+PH4,bearing (motor),S3-L4_L20_o0_002,40.00,4,-4.03,6,-16.19
+S3-L4,MF2+PH4,bearing (motor),S3-L4_L20_o0_003,60.00,4,-4.79,6,-16.15

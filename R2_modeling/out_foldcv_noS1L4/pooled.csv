@@ -1,0 +1,6 @@
+version,TP,FN,FP,TN,recall,false_alarm,precision
+single_80th,15,177,1,203,0.078,0.005,0.938
+single_90th,1,191,0,204,0.005,0.000,1.000
+single_95th,0,192,0,204,0.000,0.000,
+vote_A_any_90th,1,95,0,96,0.010,0.000,1.000
+vote_B_majority_95th,0,96,0,96,0.000,0.000,

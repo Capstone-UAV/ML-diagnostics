@@ -5,7 +5,7 @@
 **Advisor:** Prissha Chawla (Applied Autonomy Lab, UC Digital Futures)\
 **Assignment:** Requirements Document and Technical Specification Document (Assignment 9), Fall 2026\
 **Repository:** https://github.com/Capstone-UAV/ML-diagnostics, file `Technical_Specification.md` (repository root)\
-**Traces to:** `Requirements_Document.md` **v1.0** (2026-10-30). Design sources: `Design_Diagrams/D0_High_Level_Design.md`, `D1_Detailed_Design.md`, `D2_Detailed_Design.md`
+**Version:** 1.1 (2026-12-01). **Traces to:** `Requirements_Document.md` **v1.1** and `Test_Plan.md` v1.0. Design sources: `Design_Diagrams/D0_High_Level_Design.md`, `D1_Detailed_Design.md`, `D2_Detailed_Design.md`
 
 ## 1. Version and Change Log
 
@@ -14,8 +14,9 @@
 | 0.1 | 2026-10-29 | Consolidated architecture, interfaces, stack, and traceability from D0, D1, and D2 (interfaces as revised in D2 Part 2.9) | Abhishek Chandra |
 | 0.2 | 2026-10-29 | Applied the 2026-10-21 advisor review: C1 fixed to positions M4 and V3 at every location with the revised microphone gain; C3 records one location at a time (`motor_mask` of one motor per condition, D-09 closed) | Abhishek Chandra |
 | 1.0 | 2026-10-30 | Aligned with Requirements Document v1.0: requirement IDs REQ, NFR, CON; traceability matrix with planned Week 10 test case IDs | Abhishek Chandra |
+| 1.1 | 2026-12-01 | Final Design Report reconciliation. Component names C1 to C8 and G1 to G5 unchanged and identical to D2. Added Part 2.1 (as-built Fall 2026 prototype per component), updated the stack rows for sensors, sensor node, link, and ML model to the as-built choices, and moved the maintained traceability matrix to `README.md` Section 3.7 with test cases from `Test_Plan.md`. CON-04 speech half now traces to capture gating | Abhishek Chandra |
 
-No design decision changed since the Week 7 D2 review except the two in v0.2, which the advisor review produced (Part 8).
+Up to v1.0 no design decision changed since the Week 7 D2 review except the two in v0.2 (Part 8). v1.1 records how the Fall 2026 prototype differs from the design (Part 2.1); the design itself stays the Spring 2027 target unless Part 2.1 says otherwise.
 
 ## 2. Architecture Summary
 
@@ -28,6 +29,24 @@ AeroSense is a pre-flight diagnostic station built as eight components (C1 to C8
 **Data flow A, pre-flight test (UC-01).** The operator types `test <airframe>` (I1). C8 sends StartTest to C3 (I2). C3 runs self-check, waits for confirm, then commands each condition C1 to C5 through G5 (I3, I4). The ESP32 samples the powertrain (I5) and streams CRC-checked frames (I6) to C2, which hands sample blocks to C4 (I8) and raises channel events to C3 (I7). C4 stores the run (I11) and C5 turns it into feature windows (I12). C6 scores them against the ACTIVE model (I16), shows the worded verdict (I13), and writes it to the flight controller (I14).
 
 **Data flow B, dataset and retraining (UC-02).** A plan row from the workbook (I10) labels a DATASET run, which follows the same sensor path. C4 admits each recording through the leakage guard and quality check into data store D1, then exports a Train manifest (I15). C7 trains and calibrates a model and writes it to the registry D2 (I16), from which C6 loads it.
+
+### 2.1 As-built Fall 2026 prototype
+
+The Fall work built and measured the sensing and detection path first. The table maps each designed component to what exists now. Names are the same as in D2.
+
+| Component | Designed (D0 to D2) | As built, end of Fall 2026 | Where |
+|---|---|---|---|
+| C1 Sensor Acquisition Node | One ESP32, 8 channels, frame v2 with COBS and CRC-16 | Two ESP32 boards: microphones (MAX4466) at 5000 Hz, accelerometers (ADXL335) at 2000 Hz per axis, 12-bit ADC, packets with CRC-16. The microphone rate was lowered to 5000 Hz so the board keeps up | rig repo `arduino/mic_logger`, `arduino/accel_logger` |
+| C2 Stream Ingest | Frame decoder, ring buffers, watchdog, I7 events | Packet parser with CRC check and dropped-packet count; no watchdog events yet | rig repo `python/packets.py`, `python/drone_viewer.py` |
+| C3 Test Run Controller | State machine with self-check, confirm, watchdog | Scripted motor holds through the CubePilot (MAVLink motor test), one motor at a time; no state machine yet | rig repo `python/software_integration/plan_runner.py`, `motor_hold.py` |
+| C4 Run Recorder | SQLite catalog, WAV and CSV, leakage guard | Per-run folders with `mic.csv`, `accel.csv`, `meta.json`; releases checked by SHA-256; split rules applied in analysis | rig repo recordings (not in git); `R2_modeling/r2_data.py`, `splits.py` |
+| C5 Feature Extractor | Mel spectrogram windows | 270 hand-made features per 10 s window (spectral shape, band shares, shaft-order amplitudes) over 3 conditions and 4 channels | `R2_modeling/features.py`; live copy `python/realtime/aerosense_features.py` |
+| C6 Anomaly Scorer & Verdict | Autoencoder error, 2-of-3 vote, VerdictRecord, FC delivery | Mahalanobis score, median of 3 windows against cutoff 21.72, worded verdict, `verdicts.csv`; no FC delivery yet | rig repo `python/realtime/engine.py`, `aerosense_model.py`, `live_detect.py` |
+| C7 Model Trainer | Autoencoder training, E95, registry | Healthy-only fit (standardize, PCA 20, Ledoit-Wolf covariance), cutoff from leave-one-group-out healthy scores, exported model file | `R2_modeling/detect.py`, `holdout_final.py`, `export_realtime_model.py` |
+| C8 Operator Console | Text console with screens and banner | Command-line detector output and the plan runner GUI | rig repo `python/realtime/live_detect.py`, `python/software_integration/plan_runner_gui.py` |
+| G1 to G5 | Auth, notifications, config, logging, FcLink | G5 in part: MAVLink connection and motor test in `plan_runner.py`. G1 to G4 not built | Spring 2027 (T04, T07) |
+
+Why the model changed. The R2 comparison (`R2_modeling/REPORT.md`) tested supervised models, clustering, and healthy-only detectors on the same held-out split. Density models, including the autoencoder, did no better than chance on 10 s windows, while the Mahalanobis detector on both sensors and all three conditions reached a pooled AUC of 0.90. A healthy-only detector still fits the scarce fault data, which was the reason for the autoencoder in D1.
 
 ## 3. Interfaces and Data Formats
 
@@ -141,13 +160,13 @@ The station has no network API (NFR-01). Its API is a set of in-process Python m
 
 | Layer | Choice | Justification (requirement or constraint) |
 |---|---|---|
-| Sensor node | ESP32 with Arduino-ESP32 or ESP-IDF in C++, one node for 8 channels | Deterministic sampling for REQ-05 detection; already ordered parts (CON-01, CON-02); single node avoids cross-node sync (K-10) |
-| Sensors | MEMS microphones at M4, three-axis accelerometers at V3, existing 3D-printed mounts | CON-02; positions chosen in TP1A to keep clipping at or below 1 % (REQ-15) |
+| Sensor node | ESP32 with Arduino-ESP32 in C++; as built two nodes (microphones, accelerometers) | Deterministic sampling for REQ-05 detection; already ordered parts (CON-01, CON-02). The single-node design of K-10 became two boards; the offset between their clocks is open |
+| Sensors | MAX4466 electret microphones at M4, ADXL335 three-axis accelerometers at V3, existing 3D-printed mounts | CON-02; positions chosen in TP1A to keep clipping at or below 1 % (REQ-15) |
 | Node to host link | Wired native USB CDC, COBS frames with CRC-16 | NFR-01 and CON-03 (no wireless); about 1.6 Mbit/s for 8 channels; loss detection for REQ-05 |
 | Flight controller | CubePilot with PX4 1.13.3, MAVLink v2 through pymavlink | Lab's own hardware (CON-01); command expiry stops motors on host failure (REQ-05 to REQ-07, NFR-07); parameters for REQ-08 |
 | Host language | Python 3.13, one process | One codebase for all three members; replay testing (NFR-09) |
 | Signal processing | NumPy, SciPy (`resample_poly`), librosa (mel) | Open source (CON-01); features comparable with Papers 1 and 2 (REQ-04) |
-| ML framework | PyTorch on CPU, 1D CNN autoencoder ported from `Final_Autoencoder_Arizona.py` | Scoring in 1 to 2 s, inside NFR-06's 10 s; no GPU or cloud (CON-01, CON-03); healthy-only model fits scarce fault data (REQ-04) |
+| ML model | NumPy, SciPy, scikit-learn on CPU: Mahalanobis distance detector (v1.0 planned a PyTorch 1D CNN autoencoder) | About 0.25 s per verdict, inside NFR-06's 10 s; no GPU or cloud (CON-01, CON-03); healthy-only model fits scarce fault data (REQ-04); beat the autoencoder in the R2 comparison |
 | Metadata store | SQLite (`sqlite3`), WAL mode | Enforces REQ-13 uniqueness and REQ-14 leakage at write time; no server port (NFR-01) |
 | Sample store | WAV (soundfile) and CSV files on the encrypted laptop disk, out of git | NFR-02, CON-04 |
 | Validation | pydantic v2 | Typed API errors for I9 to I13; config limits that cannot relax safety (G3, NFR-07) |
@@ -172,6 +191,8 @@ The station has no network API (NFR-01). Its API is a set of in-process Python m
 | CON-07 | Static ground check, not in-flight monitoring | In-flight inference, onboard companion computer | Laptop-hosted inference; verdict handed to the FC arming check |
 
 ## 6. Traceability Matrix
+
+**v1.1: the maintained matrix is now [README.md Section 3.7](README.md#37-traceability-matrix), with test cases from [Test_Plan.md](Test_Plan.md) and no orphans.** The v1.0 table below is kept as the Week 9 record.
 
 Status: **Designed** (fully specified in D0 to D2), **In progress** (being built or measured now), **Planned** (designed, waiting on data or a later task). Test cases are the planned Week 10 test plan IDs.
 

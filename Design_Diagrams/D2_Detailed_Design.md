@@ -8,6 +8,8 @@
 
 Figure sources (open and edit in draw.io desktop or at app.diagrams.net): `D2_Run_State_Machine.drawio`, `D2_Error_Paths.drawio`, `D2_Lifecycles.drawio`, `D2_Data_Model.drawio`. Exported images have the same names with `.png`. Document source: `D2_Detailed_Design.md`. Peer review notes: `Peer_Review_Notes.md`.
 
+> **Final Design Report note (2026-12-01).** This is the Week 7 design and it remains the Spring 2027 target. Component names C1 to C8 and G1 to G5 are the same in this document, the Technical Specification v1.1, and the README. Where the Fall 2026 prototype differs (two ESP32 boards, three conditions C1 25 %, C2 35 %, C3 55 %, and a Mahalanobis detector with cutoff 21.72 in place of the autoencoder and E95), see Technical Specification Part 2.1. The FR-01 to FR-17 IDs below are REQ-01 to REQ-17, and the maintained traceability matrix is README Section 3.7.
+
 ## 1. Header, Conventions, and D2 Overview
 
 **Title:** AeroSense: Acoustic-Based UAV Health Monitoring & Flight System Integration

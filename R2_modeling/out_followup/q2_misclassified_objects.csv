@@ -1,0 +1,26 @@
+error,object_id,group,hardware,fault_type,arm,k,position,start_s,score,threshold,margin,file_C1,file_C2,file_C3
+false alarm (FP),S1-L1_L10_o0_000,S1-L1,MH1+PH1,healthy,1,0,first,0.00,19.85,18.71,1.14,HTrain001,HTrain002,HTrain003
+false alarm (FP),S1-L4_L10_o0_011,S1-L4,MH4+PH4,healthy,4,11,middle,110.00,21.36,18.71,2.64,HTest001,HTest002,HTest003
+false alarm (FP),S1-L4_L10_o0_012,S1-L4,MH4+PH4,healthy,4,12,middle,120.00,31.18,18.71,12.46,HTest001,HTest002,HTest003
+false alarm (FP),S1-L4_L10_o0_013,S1-L4,MH4+PH4,healthy,4,13,middle,130.00,33.21,18.71,14.50,HTest001,HTest002,HTest003
+false alarm (FP),S1-L4_L10_o0_014,S1-L4,MH4+PH4,healthy,4,14,middle,140.00,32.90,18.71,14.18,HTest001,HTest002,HTest003
+false alarm (FP),S1-L4_L10_o0_015,S1-L4,MH4+PH4,healthy,4,15,middle,150.00,42.46,18.71,23.75,HTest001,HTest002,HTest003
+false alarm (FP),S1-L4_L10_o0_016,S1-L4,MH4+PH4,healthy,4,16,last,160.00,49.97,18.71,31.25,HTest001,HTest002,HTest003
+false alarm (FP),S2-L3_L10_o0_002,S2-L3,MH2+PH3,healthy,3,2,middle,20.00,20.36,18.71,1.65,HTrain016,HTrain017,HTrain018
+false alarm (FP),S2-L3_L10_o0_005,S2-L3,MH2+PH3,healthy,3,5,middle,50.00,30.39,18.71,11.68,HTrain016,HTrain017,HTrain018
+false alarm (FP),S2-L3_L10_o0_007,S2-L3,MH2+PH3,healthy,3,7,middle,70.00,46.58,18.71,27.86,HTrain016,HTrain017,HTrain018
+false alarm (FP),S2-L3_L10_o0_008,S2-L3,MH2+PH3,healthy,3,8,middle,80.00,21.54,18.71,2.83,HTrain016,HTrain017,HTrain018
+false alarm (FP),S2-L3_L10_o0_010,S2-L3,MH2+PH3,healthy,3,10,middle,100.00,18.76,18.71,0.04,HTrain016,HTrain017,HTrain018
+false alarm (FP),S2-L3_L10_o0_011,S2-L3,MH2+PH3,healthy,3,11,middle,110.00,70.12,18.71,51.41,HTrain016,HTrain017,HTrain018
+false alarm (FP),S2-L3_L10_o0_012,S2-L3,MH2+PH3,healthy,3,12,middle,120.00,40.63,18.71,21.92,HTrain016,HTrain017,HTrain018
+false alarm (FP),S2-L3_L10_o0_013,S2-L3,MH2+PH3,healthy,3,13,middle,130.00,41.75,18.71,23.03,HTrain016,HTrain017,HTrain018
+false alarm (FP),S2-L3_L10_o0_014,S2-L3,MH2+PH3,healthy,3,14,middle,140.00,35.04,18.71,16.33,HTrain016,HTrain017,HTrain018
+false alarm (FP),S2-L3_L10_o0_015,S2-L3,MH2+PH3,healthy,3,15,middle,150.00,36.01,18.71,17.30,HTrain016,HTrain017,HTrain018
+missed fault (FN),S3-L1_L10_o0_000,S3-L1,MH3+PF1,prop,1,0,first,0.00,9.34,18.71,-9.37,PTest001,PTest002,PTest003
+missed fault (FN),S3-L1_L10_o0_001,S3-L1,MH3+PF1,prop,1,1,middle,10.00,15.51,18.71,-3.21,PTest001,PTest002,PTest003
+missed fault (FN),S3-L1_L10_o0_002,S3-L1,MH3+PF1,prop,1,2,middle,20.00,17.14,18.71,-1.57,PTest001,PTest002,PTest003
+missed fault (FN),S3-L1_L10_o0_004,S3-L1,MH3+PF1,prop,1,4,middle,40.00,18.64,18.71,-0.07,PTest001,PTest002,PTest003
+missed fault (FN),S3-L2_L10_o0_001,S3-L2,MH1+PF2,prop,2,1,middle,10.00,14.35,18.71,-4.37,PTest004,PTest005,PTest006
+missed fault (FN),S3-L2_L10_o0_002,S3-L2,MH1+PF2,prop,2,2,middle,20.00,11.35,18.71,-7.36,PTest004,PTest005,PTest006
+missed fault (FN),S3-L2_L10_o0_003,S3-L2,MH1+PF2,prop,2,3,middle,30.00,17.16,18.71,-1.56,PTest004,PTest005,PTest006
+missed fault (FN),S3-L2_L10_o0_005,S3-L2,MH1+PF2,prop,2,5,middle,50.00,17.19,18.71,-1.53,PTest004,PTest005,PTest006

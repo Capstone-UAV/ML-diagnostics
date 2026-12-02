@@ -1,0 +1,13 @@
+role,group,motor,prop,fault,median_score
+"healthy, unseen in that fit",S1-L1,MH1,PH1,H,12.570
+"healthy, unseen in that fit",S1-L2,MH3,PH3,H,7.911
+"healthy, unseen in that fit",S1-L3,MH2,PH2,H,13.724
+"healthy, unseen in that fit",S2-L1,MH3,PH1,H,10.622
+"healthy, unseen in that fit",S2-L2,MH1,PH2,H,6.082
+"healthy, unseen in that fit",S2-L3,MH2,PH3,H,20.363
+test,S1-L4,MH4,PH4,H,15.617
+test,S2-L4,MH4,PH4,H,3.948
+test,S3-L1,MH3,PF1,PF,19.301
+test,S3-L2,MH1,PF2,PF,18.392
+test,S3-L3,MF1,PH3,MF,27.753
+test,S3-L4,MF2,PH4,MF,26.009

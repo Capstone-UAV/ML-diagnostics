@@ -1,0 +1,57 @@
+threshold_name,threshold,error,object_id,group,hardware,fault_type,k,start_s,score,file_C1,file_C2,file_C3
+avoid false alarms (OOG 95th),34.81,false alarm,S1-L4_L10_o0_015,S1-L4,MH4+PH4,healthy,15,150.00,42.46,HTest001,HTest002,HTest003
+avoid false alarms (OOG 95th),34.81,false alarm,S1-L4_L10_o0_016,S1-L4,MH4+PH4,healthy,16,160.00,49.97,HTest001,HTest002,HTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L1_L10_o0_000,S3-L1,MH3+PF1,prop,0,0.00,9.34,PTest001,PTest002,PTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L1_L10_o0_001,S3-L1,MH3+PF1,prop,1,10.00,15.51,PTest001,PTest002,PTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L1_L10_o0_002,S3-L1,MH3+PF1,prop,2,20.00,17.14,PTest001,PTest002,PTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L1_L10_o0_003,S3-L1,MH3+PF1,prop,3,30.00,19.96,PTest001,PTest002,PTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L1_L10_o0_004,S3-L1,MH3+PF1,prop,4,40.00,18.64,PTest001,PTest002,PTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L2_L10_o0_000,S3-L2,MH1+PF2,prop,0,0.00,30.05,PTest004,PTest005,PTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L2_L10_o0_001,S3-L2,MH1+PF2,prop,1,10.00,14.35,PTest004,PTest005,PTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L2_L10_o0_002,S3-L2,MH1+PF2,prop,2,20.00,11.35,PTest004,PTest005,PTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L2_L10_o0_003,S3-L2,MH1+PF2,prop,3,30.00,17.16,PTest004,PTest005,PTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L2_L10_o0_004,S3-L2,MH1+PF2,prop,4,40.00,19.60,PTest004,PTest005,PTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L2_L10_o0_005,S3-L2,MH1+PF2,prop,5,50.00,17.19,PTest004,PTest005,PTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L2_L10_o0_006,S3-L2,MH1+PF2,prop,6,60.00,21.07,PTest004,PTest005,PTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L2_L10_o0_007,S3-L2,MH1+PF2,prop,7,70.00,20.20,PTest004,PTest005,PTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L3_L10_o0_001,S3-L3,MF1+PH3,motor (bearing),1,10.00,26.48,MTest001,MTest002,MTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L3_L10_o0_002,S3-L3,MF1+PH3,motor (bearing),2,20.00,31.19,MTest001,MTest002,MTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L3_L10_o0_003,S3-L3,MF1+PH3,motor (bearing),3,30.00,30.55,MTest001,MTest002,MTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L3_L10_o0_004,S3-L3,MF1+PH3,motor (bearing),4,40.00,22.39,MTest001,MTest002,MTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L3_L10_o0_005,S3-L3,MF1+PH3,motor (bearing),5,50.00,26.67,MTest001,MTest002,MTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L3_L10_o0_006,S3-L3,MF1+PH3,motor (bearing),6,60.00,28.83,MTest001,MTest002,MTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L3_L10_o0_007,S3-L3,MF1+PH3,motor (bearing),7,70.00,25.15,MTest001,MTest002,MTest003
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L4_L10_o0_000,S3-L4,MF2+PH4,motor (bearing),0,0.00,20.68,MTest004,MTest005,MTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L4_L10_o0_001,S3-L4,MF2+PH4,motor (bearing),1,10.00,30.69,MTest004,MTest005,MTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L4_L10_o0_002,S3-L4,MF2+PH4,motor (bearing),2,20.00,25.22,MTest004,MTest005,MTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L4_L10_o0_003,S3-L4,MF2+PH4,motor (bearing),3,30.00,28.74,MTest004,MTest005,MTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L4_L10_o0_004,S3-L4,MF2+PH4,motor (bearing),4,40.00,26.75,MTest004,MTest005,MTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L4_L10_o0_005,S3-L4,MF2+PH4,motor (bearing),5,50.00,25.27,MTest004,MTest005,MTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L4_L10_o0_006,S3-L4,MF2+PH4,motor (bearing),6,60.00,27.26,MTest004,MTest005,MTest006
+avoid false alarms (OOG 95th),34.81,missed fault,S3-L4_L10_o0_007,S3-L4,MF2+PH4,motor (bearing),7,70.00,24.35,MTest004,MTest005,MTest006
+catch faults (OOG 80th),14.75,false alarm,S1-L4_L10_o0_004,S1-L4,MH4+PH4,healthy,4,40.00,15.74,HTest001,HTest002,HTest003
+catch faults (OOG 80th),14.75,false alarm,S1-L4_L10_o0_005,S1-L4,MH4+PH4,healthy,5,50.00,15.62,HTest001,HTest002,HTest003
+catch faults (OOG 80th),14.75,false alarm,S1-L4_L10_o0_008,S1-L4,MH4+PH4,healthy,8,80.00,16.06,HTest001,HTest002,HTest003
+catch faults (OOG 80th),14.75,false alarm,S1-L4_L10_o0_011,S1-L4,MH4+PH4,healthy,11,110.00,21.36,HTest001,HTest002,HTest003
+catch faults (OOG 80th),14.75,false alarm,S1-L4_L10_o0_012,S1-L4,MH4+PH4,healthy,12,120.00,31.18,HTest001,HTest002,HTest003
+catch faults (OOG 80th),14.75,false alarm,S1-L4_L10_o0_013,S1-L4,MH4+PH4,healthy,13,130.00,33.21,HTest001,HTest002,HTest003
+catch faults (OOG 80th),14.75,false alarm,S1-L4_L10_o0_014,S1-L4,MH4+PH4,healthy,14,140.00,32.90,HTest001,HTest002,HTest003
+catch faults (OOG 80th),14.75,false alarm,S1-L4_L10_o0_015,S1-L4,MH4+PH4,healthy,15,150.00,42.46,HTest001,HTest002,HTest003
+catch faults (OOG 80th),14.75,false alarm,S1-L4_L10_o0_016,S1-L4,MH4+PH4,healthy,16,160.00,49.97,HTest001,HTest002,HTest003
+catch faults (OOG 80th),14.75,missed fault,S3-L1_L10_o0_000,S3-L1,MH3+PF1,prop,0,0.00,9.34,PTest001,PTest002,PTest003
+catch faults (OOG 80th),14.75,missed fault,S3-L2_L10_o0_001,S3-L2,MH1+PF2,prop,1,10.00,14.35,PTest004,PTest005,PTest006
+catch faults (OOG 80th),14.75,missed fault,S3-L2_L10_o0_002,S3-L2,MH1+PF2,prop,2,20.00,11.35,PTest004,PTest005,PTest006
+reference (OOG 90th),18.71,false alarm,S1-L4_L10_o0_011,S1-L4,MH4+PH4,healthy,11,110.00,21.36,HTest001,HTest002,HTest003
+reference (OOG 90th),18.71,false alarm,S1-L4_L10_o0_012,S1-L4,MH4+PH4,healthy,12,120.00,31.18,HTest001,HTest002,HTest003
+reference (OOG 90th),18.71,false alarm,S1-L4_L10_o0_013,S1-L4,MH4+PH4,healthy,13,130.00,33.21,HTest001,HTest002,HTest003
+reference (OOG 90th),18.71,false alarm,S1-L4_L10_o0_014,S1-L4,MH4+PH4,healthy,14,140.00,32.90,HTest001,HTest002,HTest003
+reference (OOG 90th),18.71,false alarm,S1-L4_L10_o0_015,S1-L4,MH4+PH4,healthy,15,150.00,42.46,HTest001,HTest002,HTest003
+reference (OOG 90th),18.71,false alarm,S1-L4_L10_o0_016,S1-L4,MH4+PH4,healthy,16,160.00,49.97,HTest001,HTest002,HTest003
+reference (OOG 90th),18.71,missed fault,S3-L1_L10_o0_000,S3-L1,MH3+PF1,prop,0,0.00,9.34,PTest001,PTest002,PTest003
+reference (OOG 90th),18.71,missed fault,S3-L1_L10_o0_001,S3-L1,MH3+PF1,prop,1,10.00,15.51,PTest001,PTest002,PTest003
+reference (OOG 90th),18.71,missed fault,S3-L1_L10_o0_002,S3-L1,MH3+PF1,prop,2,20.00,17.14,PTest001,PTest002,PTest003
+reference (OOG 90th),18.71,missed fault,S3-L1_L10_o0_004,S3-L1,MH3+PF1,prop,4,40.00,18.64,PTest001,PTest002,PTest003
+reference (OOG 90th),18.71,missed fault,S3-L2_L10_o0_001,S3-L2,MH1+PF2,prop,1,10.00,14.35,PTest004,PTest005,PTest006
+reference (OOG 90th),18.71,missed fault,S3-L2_L10_o0_002,S3-L2,MH1+PF2,prop,2,20.00,11.35,PTest004,PTest005,PTest006
+reference (OOG 90th),18.71,missed fault,S3-L2_L10_o0_003,S3-L2,MH1+PF2,prop,3,30.00,17.16,PTest004,PTest005,PTest006
+reference (OOG 90th),18.71,missed fault,S3-L2_L10_o0_005,S3-L2,MH1+PF2,prop,5,50.00,17.19,PTest004,PTest005,PTest006

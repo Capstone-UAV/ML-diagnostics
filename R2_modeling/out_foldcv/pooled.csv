@@ -1,0 +1,3 @@
+version,TP,FN,FP,TN,recall,precision,false_alarm
+A_catch_faults,47,65,8,48,0.420,0.855,0.143
+B_avoid_false_alarms,9,103,6,50,0.080,0.600,0.107

@@ -1,0 +1,10 @@
+split,position,n,median_score,pct_called_fault,truth
+test,first,1,8.800,0.000,healthy
+test,last,1,6.076,0.000,healthy
+test,middle,15,3.875,0.000,healthy
+test,first,4,25.363,0.750,fault
+test,last,4,24.750,1.000,fault
+test,middle,24,25.244,0.708,fault
+train (OOG),first,6,15.210,0.167,healthy
+train (OOG),last,6,8.447,0.000,healthy
+train (OOG),middle,90,11.266,0.111,healthy

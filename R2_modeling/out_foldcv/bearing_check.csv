@@ -1,0 +1,5 @@
+version,test,threshold,TP,FN,FP,TN,recall,precision,false_alarm,auc,S2-L4,S1-L4,S3-L3,S3-L4
+A_catch_faults,S2-L4 + bearing,18.713,8,0,0,8,1.000,1.000,0.000,1.000,0/8,3/8,4/4,4/4
+A_catch_faults,S2-L4 + S1-L4 + bearing,18.713,8,0,3,13,1.000,0.727,0.188,0.883,0/8,3/8,4/4,4/4
+B_avoid_false_alarms,S2-L4 + bearing,34.807,0,8,0,8,0.000,,0.000,1.000,0/8,1/8,0/4,0/4
+B_avoid_false_alarms,S2-L4 + S1-L4 + bearing,34.807,0,8,1,15,0.000,0.000,0.062,0.875,0/8,1/8,0/4,0/4

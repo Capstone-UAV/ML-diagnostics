@@ -1,0 +1,7 @@
+inputs,auc_6,auc_9
+mic + accel,0.909,0.815
+accel only,0.778,0.905
+mic only,0.345,0.296
+C1 only,0.777,0.587
+C2 only,0.586,0.573
+C3 only,0.437,0.584

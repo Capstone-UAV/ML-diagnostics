@@ -1,0 +1,13 @@
+threshold_name,fault_type,group,hardware,n,missed
+catch faults (OOG 80th),motor (bearing),S3-L3,MF1+PH3,8,0
+catch faults (OOG 80th),motor (bearing),S3-L4,MF2+PH4,8,0
+catch faults (OOG 80th),prop,S3-L1,MH3+PF1,8,1
+catch faults (OOG 80th),prop,S3-L2,MH1+PF2,8,2
+reference (OOG 90th),motor (bearing),S3-L3,MF1+PH3,8,0
+reference (OOG 90th),motor (bearing),S3-L4,MF2+PH4,8,0
+reference (OOG 90th),prop,S3-L1,MH3+PF1,8,4
+reference (OOG 90th),prop,S3-L2,MH1+PF2,8,4
+avoid false alarms (OOG 95th),motor (bearing),S3-L3,MF1+PH3,8,7
+avoid false alarms (OOG 95th),motor (bearing),S3-L4,MF2+PH4,8,8
+avoid false alarms (OOG 95th),prop,S3-L1,MH3+PF1,8,5
+avoid false alarms (OOG 95th),prop,S3-L2,MH1+PF2,8,8

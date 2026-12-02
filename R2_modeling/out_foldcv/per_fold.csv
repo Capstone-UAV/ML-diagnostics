@@ -1,0 +1,15 @@
+fold,version,threshold,TP,FN,FP,TN,recall,precision,false_alarm,healthy_FA,S3-L1 MH3+PF1,S3-L2 MH1+PF2,S3-L3 MF1+PH3,S3-L4 MF2+PH4
+hold S1-L1 (MH1+PH1),A_catch_faults,28.032,3,13,0,8,0.188,1.000,0.000,0/8,2/4,0/4,1/4,0/4
+hold S1-L1 (MH1+PH1),B_avoid_false_alarms,39.377,0,16,0,8,0.000,,0.000,0/8,0/4,0/4,0/4,0/4
+hold S1-L2 (MH3+PH3),A_catch_faults,29.022,3,13,0,8,0.188,1.000,0.000,0/8,2/4,1/4,0/4,0/4
+hold S1-L2 (MH3+PH3),B_avoid_false_alarms,38.190,0,16,0,8,0.000,,0.000,0/8,0/4,0/4,0/4,0/4
+hold S1-L3 (MH2+PH2),A_catch_faults,42.047,0,16,0,8,0.000,,0.000,0/8,0/4,0/4,0/4,0/4
+hold S1-L3 (MH2+PH2),B_avoid_false_alarms,56.249,0,16,0,8,0.000,,0.000,0/8,0/4,0/4,0/4,0/4
+hold S2-L1 (MH3+PH1),A_catch_faults,21.836,4,12,0,8,0.250,1.000,0.000,0/8,2/4,1/4,1/4,0/4
+hold S2-L1 (MH3+PH1),B_avoid_false_alarms,37.703,0,16,0,8,0.000,,0.000,0/8,0/4,0/4,0/4,0/4
+hold S2-L2 (MH1+PH2),A_catch_faults,16.067,15,1,0,8,0.938,1.000,0.000,0/8,3/4,4/4,4/4,4/4
+hold S2-L2 (MH1+PH2),B_avoid_false_alarms,27.040,2,14,0,8,0.125,1.000,0.000,0/8,1/4,1/4,0/4,0/4
+hold S2-L3 (MH2+PH3),A_catch_faults,16.769,8,8,8,0,0.500,0.500,1.000,8/8,0/4,0/4,4/4,4/4
+hold S2-L3 (MH2+PH3),B_avoid_false_alarms,17.967,6,10,6,2,0.375,0.500,0.750,6/8,0/4,0/4,4/4,2/4
+hold S2-L4 (MH4+PH4),A_catch_faults,18.713,14,2,0,8,0.875,1.000,0.000,0/8,3/4,3/4,4/4,4/4
+hold S2-L4 (MH4+PH4),B_avoid_false_alarms,34.807,1,15,0,8,0.062,1.000,0.000,0/8,1/4,0/4,0/4,0/4

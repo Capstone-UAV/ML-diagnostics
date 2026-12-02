@@ -1,0 +1,7 @@
+threshold_name,group,hardware,file_C1,file_C2,file_C3,n,false_alarms,false_alarm_starts_s
+catch faults (OOG 80th),S1-L4,MH4+PH4,HTest001,HTest002,HTest003,17,9,40 50 80 110 120 130 140 150 160
+catch faults (OOG 80th),S2-L4,MH4+PH4,HTest004,HTest005,HTest006,17,0,
+reference (OOG 90th),S1-L4,MH4+PH4,HTest001,HTest002,HTest003,17,6,110 120 130 140 150 160
+reference (OOG 90th),S2-L4,MH4+PH4,HTest004,HTest005,HTest006,17,0,
+avoid false alarms (OOG 95th),S1-L4,MH4+PH4,HTest001,HTest002,HTest003,17,2,150 160
+avoid false alarms (OOG 95th),S2-L4,MH4+PH4,HTest004,HTest005,HTest006,17,0,
