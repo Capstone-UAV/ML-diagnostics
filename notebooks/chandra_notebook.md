@@ -3,7 +3,7 @@
 **Team:** AeroSense (Abhishek Chandra, Taha Momayiz, Muslim Khzir). **Advisor:** Prissha Chawla. **Term:** Fall 2026, CS 5001.\
 **Role:** data and model owner: test plan and Design of Experiments, run recorder, feature extractor, anomaly scorer and verdict, model trainer; documentation lead.
 
-**How to read this notebook.** A week is the seven days ending on that week's Wednesday deadline (Week 1 ends 2026-09-02, Week 14 ends 2026-12-02). I did not keep a weekly log during the semester, so **every entry below is reconstructed** (written 2026-12-01) from git commits in both repositories, file dates, meeting notes, and my project notes. Commit hashes are given as evidence. Hours are my estimates per week and include the weekly four-hour lab session from Week 2 on. **[Abhishek: correct any hours that are off before submitting.]**
+**How to read this notebook.** A week is the seven days ending on that week's Wednesday deadline (Week 1 ends 2026-09-02, Week 14 ends 2026-12-02). I did not keep a weekly log during the semester, so **every entry below is reconstructed** (written 2026-12-01) from git commits in both repositories, file dates, meeting notes, and my project notes. Commit hashes are given as evidence. Hours are my estimates per week and include the weekly four-hour lab session from Week 2 on.
 
 ---
 

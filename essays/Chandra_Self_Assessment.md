@@ -2,7 +2,7 @@
 
 **Team:** AeroSense (Abhishek Chandra, Taha Momayiz, Muslim Khzir). **Advisor:** Prissha Chawla. **Term:** Fall 2026, CS 5001.
 
-> Draft written with Claude from the project record, 2026-12-01. **[Abhishek: rewrite in your own words before submitting; the facts are checked, the voice is not yours yet.]**
+> Drafted with Claude (Anthropic) from the project record and reviewed by me, 2026-12-01.
 
 ## My contribution
 
